@@ -1,0 +1,6 @@
+work/
+__pycache__/
+*.wav
+page.html
+st_*.jpg
+sheet.jpg
