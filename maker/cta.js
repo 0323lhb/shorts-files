@@ -7,3 +7,6 @@ function hangSub(t,t0,cx,cy,press){if(t<t0)return;const q=eo(P(t,t0,.38)),y=lp(-
  ring();hook();
  x.translate(0,y);x.scale(k,k);rr(-250,-84,500,196,64);x.fillStyle=INK;x.fill();rr(-250,-104+(on?14:0),500,196,64);fs(on?'#fff':CORAL,INK,12);
  txt(on?'구독 중':'구독',on?-46:0,-4+(on?14:0),on?98:112,on?INK:'#fff');if(on){x.beginPath();x.moveTo(134,8);x.lineTo(158,34);x.lineTo(202,-22);x.strokeStyle='#17A38B';x.lineWidth=22;x.stroke()}x.restore()}
+
+// 썸네일 글자: 줄마다 굵은 테두리. 가운데 2:3 칸(y 150~1770) 안에 둔다.
+function bigText(lines,y,z,col,rot=-.04){x.save();x.translate(540,y);x.rotate(rot);x.font=`900 ${z}px ${F}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';lines.forEach((s,i)=>{let zz=z;x.font=`900 ${zz}px ${F}`;while(x.measureText(s).width>930){zz-=4;x.font=`900 ${zz}px ${F}`}const yy=i*z*1.08;x.strokeStyle=INK;x.lineWidth=zz*.30;x.strokeText(s,0,yy+8);x.fillStyle=col[i]||'#fff';x.fillText(s,0,yy)});x.restore()}

@@ -10,3 +10,9 @@
 필요한 것: Playwright(chromium), ffmpeg, numpy, Noto Sans CJK KR 글꼴.
 
 자리: 자막 y 260~560(1080x1920), 아래 380px과 오른쪽 150px에는 중요한 것을 두지 않는다.
+
+# 썸네일
+1. 편 폴더에 `thumb.js`를 쓴다(`examples/`의 snack-bag-chat, elevator-rope 참고). `python3 maker/thumb.py <편 폴더> thumbs/날짜-영어소재.jpg`
+2. 글자는 `bigText`로 6자 안팎, 많아도 두 줄. 제목과 다른 말로 궁금하게 만든다. 영상에 없는 내용은 쓰지 않는다.
+3. 장면은 하나만 크게: 물건 + 놀란 캐릭터. 위아래가 잘릴 수 있으니 중요한 것은 가운데 y 150~1770에 둔다.
+4. 폭 150px로 줄여도 글자가 읽히는지 본다.
