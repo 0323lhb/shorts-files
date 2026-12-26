@@ -1,3 +1,12 @@
+function thumbUp(a,b,k){if(k<=0)return;x.save();x.translate(a,b);x.scale(k,k);x.rotate(-.12);rr(-44,-8,24,52,8);fs('#fff',INK,7);x.beginPath();x.moveTo(-14,-6);x.lineTo(4,-46);x.quadraticCurveTo(24,-48,20,-22);x.lineTo(17,-10);x.lineTo(42,-10);x.quadraticCurveTo(54,-6,50,8);x.lineTo(42,36);x.quadraticCurveTo(39,44,28,44);x.lineTo(-14,44);x.closePath();fs(SUN,INK,7);x.restore()}
+function hangSub(t,t0,cx,cy,press){if(t<t0)return;const q=eo(P(t,t0,.38)),y=lp(-160,cy,q),a=.13*Math.sin((t-t0)*7.5)*Math.exp(-(t-t0)*1.7),on=t>=press,d=on?Math.exp(-(t-press)*9):0,k=on?1-.1*d*Math.cos((t-press)*24):1;
+ x.save();x.translate(cx,-500);x.rotate(a);x.translate(0,500);
+ x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(0,-40);x.lineTo(0,y-292);x.strokeStyle=INK;x.lineWidth=26;x.stroke();x.strokeStyle='#C9CEDC';x.lineWidth=10;x.stroke();
+ const ring=()=>{x.beginPath();x.arc(0,y-122,42,0,7);x.strokeStyle=INK;x.lineWidth=34;x.stroke();x.strokeStyle=SUN;x.lineWidth=16;x.stroke()};
+ const hook=()=>{x.beginPath();x.moveTo(0,y-292);x.lineTo(0,y-250);x.bezierCurveTo(74,y-232,74,y-150,6,y-148);x.quadraticCurveTo(-46,y-150,-50,y-196);x.strokeStyle=INK;x.lineWidth=46;x.stroke();x.strokeStyle='#C9CEDC';x.lineWidth=26;x.stroke()};
+ ring();hook();
+ x.translate(0,y);x.scale(k,k);rr(-250,-84,500,196,64);x.fillStyle=INK;x.fill();rr(-250,-104+(on?14:0),500,196,64);fs(on?'#fff':CORAL,INK,12);
+ txt(on?'구독 중':'구독',on?-46:0,-4+(on?14:0),on?98:112,on?INK:'#fff');if(on){x.beginPath();x.moveTo(134,8);x.lineTo(158,34);x.lineTo(202,-22);x.strokeStyle='#17A38B';x.lineWidth=22;x.stroke()}x.restore()}
 const DUR=27.6,CX0=500,CT=[4.5,5.5,6.3,7.1,11.95],FALL=11.95,BR=12.95,STOP=13.4;
 const fallOff=t=>{const d=t-FALL;if(d<0)return 0;if(d<1)return 1400*d*d;const e=Math.min(d-1,.45);return 1400+2800*e-.5*(2800/.45)*e*e};
 const dip=t=>CT.slice(0,4).reduce((s,q)=>s+(t>q?26*Math.exp(-(t-q)*5)*Math.sin((t-q)*22)+4:0),0);
@@ -28,8 +37,15 @@ function c1(t){const off=fallOff(t),falling=T(t,FALL,STOP),j=falling?Math.sin(t*
  if(t>2.3&&t<FALL+.3)badge(n,t,CT.filter(q=>t>=q).pop()??2.3);if(T(t,2.3,2.6)){}
  if(T(t,STOP,STOP+.95)){const p=bk(P(t,STOP,.2))*(1-P(t,STOP+.8,.15));x.save();x.translate(500,760);x.rotate(-.07);x.scale(p,p);txt('덜컥!',0,0,190,INK);x.lineJoin='round';x.strokeStyle=INK;x.lineWidth=40;x.strokeText('덜컥!',0,0);txt('덜컥!',0,0,190,SUN);x.restore()}
  x.restore();
- bub(t,.25,2.15,'나 타고 있는데?!',500,1505,500,1400);bub(t,5.75,7.0,'어... 멀쩡하네?',500,1505,500,1400);bub(t,7.6,9.4,'한 가닥도 튼튼!',500,1505,500,1400);bub(t,9.9,11.8,'하지 마! 하지 마!',500,1505,500,1400);bub(t,12.05,13.3,'으아아아악!',500,1505,500,1400);
+ bub(t,5.75,7.0,'어... 멀쩡하네?',500,1505,500,1400);bub(t,7.6,9.4,'한 가닥도 튼튼!',500,1505,500,1400);bub(t,9.9,11.8,'하지 마! 하지 마!',500,1505,500,1400);bub(t,12.05,13.3,'으아아아악!',500,1505,500,1400);
  bub(t,14.4,15.75,'살았으면 좋아요!',470,1505,470,1400);thumbUp(800,1500,bk(P(t,14.55,.25))*(1-P(t,15.63,.12))*(1.25+.13*Math.sin(t*13)))}
+// 0) 여는 장면: 이미 떨어지는 중
+function c0(t){const ct=[-.5,-.35,-.2,.12,.42],n=ct.filter(q=>t<q).length,v=t<.42?900:900+2600*Math.min(1,(t-.42)/.5),off=t<.42?900*t:900*.42+900*(t-.42)+2600*(t<.92?(t-.42)*(t-.42):.25+(t-.92)*1);
+ const sk=t<.42?10:16;x.save();x.translate(Math.sin(t*83)*sk,Math.cos(t*71)*sk*.6);x.translate(540,1150);const zz=1.12+.05*Math.sin(t*9);x.scale(zz,zz);x.rotate(Math.sin(t*13)*.035);x.translate(-540,-1150);
+ shaft(off);x.globalAlpha=.6;for(let i=0;i<22;i++){const xx=R(i+5)*1040+20,y=((R(i)*2300-t*4600)%2300+2300)%2300-220;x.fillStyle='#fff';x.fillRect(xx,y,9,210)}x.globalAlpha=1;
+ const top=900+(t>.42?Math.sin(t*60)*9:Math.sin(t*50)*14);ropes(t,top-30,ct);ct.slice(3).forEach((q,i)=>snap(CX0+(i+1)*58,690,t,q));
+ mood='o';car(top,t,{look:[Math.sin(t*20)*.6,.9],arm:.5+.5*Math.sin(t*34),lift:lp(10,78,eo(P(t,.4,.3))),sh:Math.sin(t*46)*12});x.restore();
+ bub(t,.5,2.2,'으아아아악!',500,1560,500,1450)}
 // 2) 브레이크 확대
 function c2(t){x.fillStyle='#FFC94A';x.fillRect(0,0,1080,1920);x.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<9;i++){x.save();x.translate(i*180-160,0);x.transform(1,0,-.25,1,0,0);x.fillRect(300,0,70,1920);x.restore()}
  const G=17.85,run=t<G?.5*3000*Math.pow(t-15.8,2)*.4:.2*3000*Math.pow(G-15.8,2)+(2460*(1-Math.exp(-(t-G)*7))/7),g=eo(P(t,G,.13)),a=650;
@@ -60,9 +76,9 @@ function c4(t){x.fillStyle='#B9C4DE';x.fillRect(0,0,1080,1920);x.fillStyle='#A9B
  const bl=!sub?1.05+.06*Math.sin(t*12):1;x.save();x.translate(500,1375);x.scale(bl,bl);if(!sub){for(let r=0;r<2;r++){const p=((t*1.6+r*.5)%1);x.globalAlpha=1-p;x.beginPath();x.arc(0,0,70+p*80,0,7);x.strokeStyle=CORAL;x.lineWidth=12;x.stroke()}x.globalAlpha=1}x.beginPath();x.arc(0,0,72,0,7);fs(SUN,INK,12);x.save();x.rotate(!sub?Math.sin(t*26)*.22:0);x.beginPath();x.moveTo(-34,20);x.quadraticCurveTo(-26,8,-26,-10);x.arc(0,-10,26,Math.PI,0);x.quadraticCurveTo(26,8,34,20);x.closePath();fs('#fff',INK,9);x.beginPath();x.arc(0,30,9,0,7);x.fillStyle=INK;x.fill();x.restore();x.restore();
  tag('문은 억지로 열지 않기',500,1552,sub?0:P(t,24.0,.25),'#fff',46);
  mood=on||!sub?'d':'';mascot(140,lp(1380,1230,io(P(t,25.3,.3))),.95,t,[.8,.1],sub?(on?1:.55+.3*Math.sin(t*8)):.5)}
-const SC=[[0,c1],[15.8,c2],[20,c3],[23.2,c4]];
+const SC=[[0,c0],[2.3,c1],[15.8,c2],[20,c3],[23.2,c4]];
 function doors(t,b){const d=.24,q=t<b?io(P(t,b-d,d)):1-io(P(t,b,d));if(q<=0)return;for(const s of[-1,1]){x.fillStyle='#8E9AB5';const w=540*q;x.fillRect(s<0?0:1080-w,0,w,1920);x.fillStyle=INK;x.fillRect(s<0?w-9:1080-w,0,9,1920)}}
 function draw(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;let i=SC.length-1;while(SC[i][0]>t)i--;x.save();SC[i][1](t);x.restore();x.globalAlpha=1;for(const s of SC.slice(1))doors(t,s[0]);
- cap(t,0,2.35,['엘리베이터 줄이','*끊어지면*?']);cap(t,2.5,4.4,['줄은 보통','*여러 가닥*인데']);cap(t,4.6,7.0,['하나씩','*잘라 볼게요*']);cap(t,7.25,9.6,['*한 가닥*만 남아도','보통 버팁니다']);cap(t,9.8,11.9,['그럼 *전부*','끊어 볼까요?']);
+ cap(t,0,2.25,['엘리베이터 줄이','*끊어지면*?']);cap(t,2.5,4.4,['줄은 보통','*여러 가닥*인데']);cap(t,4.6,7.0,['하나씩','*잘라 볼게요*']);cap(t,7.25,9.6,['*한 가닥*만 남아도','보통 버팁니다']);cap(t,9.8,11.9,['그럼 *전부*','끊어 볼까요?']);
  cap(t,13.75,15.6,['떨어지다','*멈췄습니다*']);cap(t,15.95,17.8,['너무 빨라지면','*브레이크*가']);cap(t,17.9,19.8,['양쪽 *레일*을','꽉 물거든요']);cap(t,20.15,23.0,['1854년 발명가는','*직접 타고* 증명했죠']);cap(t,23.35,25.25,['혹시 갇히면','*비상벨*부터!']);cap(t,25.4,27.7,['다음 층은','*구독*입니다'])}
 window.grab=t=>{draw(t);return c.toDataURL('image/jpeg',.92).slice(23)}

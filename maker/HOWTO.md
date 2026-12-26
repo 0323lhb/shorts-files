@@ -7,6 +7,8 @@
 3. 소리는 `snd.py`의 S(길이, 씨앗값)로 직접 합성해 편 폴더의 `a.wav`로 저장한다. 편마다 박자와 음을 바꾼다.
 4. `python3 maker/build.py <편 폴더> stills 0 1 2.5 ...` 로 `sheet.jpg`를 만들어 눈으로 본다. 글자가 많은 순간, 장면이 바뀌는 순간, 첫 화면과 끝 화면을 꼭 넣는다.
 5. `python3 maker/build.py <편 폴더> render 이름-shorts.mp4` 로 완성한다.
+6. `python3 maker/motion.py 완성본.mp4` 로 첫 2초 움직임을 잰다. 첫 2초 평균이 15%보다 낮으면 첫 장면을 다시 만든다. 화면 전체를 번쩍이는 방법으로 숫자만 올리지 않는다.
+7. 첫 화면을 자막 없이 봐도 물건이 무엇인지 알 수 있는지 본다. 애매하면 이름을 크게 쓰고 특징을 더 그린다.
 필요한 것: Playwright(chromium), ffmpeg, numpy, Noto Sans CJK KR 글꼴.
 
 자리: 자막 y 260~560(1080x1920), 아래 380px과 오른쪽 150px에는 중요한 것을 두지 않는다.
