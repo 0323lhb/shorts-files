@@ -4,6 +4,7 @@
 
 1. `work/<편이름>/scene.js`와 `sound.py`를 쓴다. `examples/`에서 가장 비슷한 것을 읽고 짜임만 참고한다. 그림, 전개, 결말은 새로 만든다.
    - elevator-rope: 위험한 상상 실험, 숫자 세기, 확대 설명, 버튼판 구독
+   - lightning-car: 첫 화면부터 사건, 속설 깨기(땡!), 겉과 속 단면, 번개 구독
    - manhole: 모양 비교 실험, 갈고리에 걸린 구독 버튼
    - snack-bag-chat: 물건 그림(봉지, 칩)만 참고한다. 톡 대화 형식은 쓰지 않는다.
 2. `scene.js`는 `const DUR=초`와 `window.grab=t=>...`를 정의한다. `lib.js`(글자 상자 cap, 말풍선 bub, 이름표 tag, 화살표 arrow, 캐릭터 mascot, 이징 P/eo/io/bk/lp)와 `cta.js`(thumbUp, hangSub)는 자동으로 앞에 붙는다. `mood`는 ''(보통), 'o'(놀람), 'd'(웃음).
